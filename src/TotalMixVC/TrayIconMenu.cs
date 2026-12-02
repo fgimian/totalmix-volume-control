@@ -12,7 +12,7 @@ public static class TrayIconMenu
     /// <summary>
     /// Gets the command that shows the About window for the application.
     /// </summary>
-    public static ICommand About =>
+    public static ICommand About { get; } =
         new DelegateCommand(() =>
         {
             var app = (App)Application.Current;
@@ -22,7 +22,7 @@ public static class TrayIconMenu
     /// <summary>
     /// Gets the command which reloads the application configuration.
     /// </summary>
-    public static ICommand ReloadConfig =>
+    public static ICommand ReloadConfig { get; } =
         new DelegateCommand(() =>
         {
             var app = (App)Application.Current;
@@ -65,5 +65,5 @@ public static class TrayIconMenu
     /// <summary>
     /// Gets the command which shuts down the application.
     /// </summary>
-    public static ICommand ExitCommand => new DelegateCommand(Application.Current.Shutdown);
+    public static ICommand ExitCommand { get; } = new DelegateCommand(Application.Current.Shutdown);
 }
